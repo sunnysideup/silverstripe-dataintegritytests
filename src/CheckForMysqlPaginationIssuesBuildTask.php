@@ -139,9 +139,7 @@ class CheckForMysqlPaginationIssuesBuildTask extends BuildTask
                     }
 
                     $output->write('<br />' . $tableName . ': ');
-                    if (! isset($errors[$tableName])) {
-                        $errors[$tableName] = [];
-                    }
+                    $errors[$tableName] ??= [];
 
                     // get fields ...
                     $dbFields = $obj->Config()->get('db');
@@ -171,9 +169,7 @@ class CheckForMysqlPaginationIssuesBuildTask extends BuildTask
                                 $field .= 'ID';
                             }
 
-                            if (! isset($errors[$tableName][$field])) {
-                                $errors[$tableName][$field] = [];
-                            }
+                            $errors[$tableName][$field] ??= [];
 
                             // start loop of limits ...
                             $this->flushNowDebug('- Sorting by ' . $field);
@@ -185,9 +181,7 @@ class CheckForMysqlPaginationIssuesBuildTask extends BuildTask
                                         foreach ($tempRows as $row) {
                                             $id = $row['ID'];
                                             if (isset($comparisonArray[$id])) {
-                                                if (! isset($errors[$tableName][$field][$id])) {
-                                                    $errors[$tableName][$field][$id] = 1;
-                                                }
+                                                $errors[$tableName][$field][$id] ??= 1;
 
                                                 $errors[$tableName][$field][$id]++;
                                             } else {
@@ -207,9 +201,7 @@ class CheckForMysqlPaginationIssuesBuildTask extends BuildTask
                                     foreach ($tempObjects as $tempObject) {
                                         $id = $tempObject->ID;
                                         if (isset($comparisonArray[$id])) {
-                                            if (! isset($errors[$tableName][$field][$id])) {
-                                                $errors[$tableName][$field][$id] = 1;
-                                            }
+                                            $errors[$tableName][$field][$id] ??= 1;
 
                                             $errors[$tableName][$field][$id]++;
                                         } else {

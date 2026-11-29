@@ -28,7 +28,7 @@
   "require": {
     "silverstripe/recipe-cms": "^6.0"
   },
-  "extra": [],
+  "extra": {},
   "autoload": {
     "psr-4": {
       "Sunnysideup\\DataIntegrityTest\\": "src/"
