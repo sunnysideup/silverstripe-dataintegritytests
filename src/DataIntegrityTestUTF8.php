@@ -59,11 +59,12 @@ class DataIntegrityTestUTF8 extends BuildTask
     protected PolyOutput $polyOutput;
 
     /** The charset/collation this task is designed around. */
-    private const DEFAULT_CHARSET = 'utf8mb4';
-    private const DEFAULT_COLLATION = 'utf8mb4_unicode_ci';
+    private const string DEFAULT_CHARSET = 'utf8mb4';
+
+    private const string DEFAULT_COLLATION = 'utf8mb4_unicode_ci';
 
     /** Base column types we run REPLACE against (everything else is skipped). */
-    private const TEXT_COLUMN_TYPES = [
+    private const array TEXT_COLUMN_TYPES = [
         'char', 'varchar', 'tinytext', 'text', 'mediumtext', 'longtext', 'enum', 'set',
     ];
 
@@ -132,7 +133,7 @@ class DataIntegrityTestUTF8 extends BuildTask
         $databaseName = $conn->getSelectedDatabase();
         $tables       = $this->getTables($onlyTable);
 
-        if (!$tables) {
+        if ($tables === []) {
             $this->say('No matching tables found.', 'notice');
 
             return Command::FAILURE;

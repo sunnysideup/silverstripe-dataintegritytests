@@ -506,7 +506,7 @@ class DataIntegrityTest extends BuildTask
 
                     //many 2 many tables...
                     // many 2 many tables — try every possible underscore split point
-                    if (strpos((string) $tmpTable, '_') !== false) {
+                    if (str_contains((string) $tmpTable, '_')) {
                         $splitPositions = [];
                         $pos = 0;
                         while (($pos = strpos((string) $tmpTable, '_', $pos)) !== false) {
@@ -877,10 +877,7 @@ SQL;
                             }
                         }
                     } else {
-                        if (! isset($this->canBeSafelyDeleted[$dataClass])) {
-                            $this->canBeSafelyDeleted[$dataClass] = [];
-                        }
-
+                        $this->canBeSafelyDeleted[$dataClass] ??= [];
                         $this->canBeSafelyDeleted[$dataClass][$actualField] = sprintf('%s.%s', $dataClass, $actualField);
                     }
 
