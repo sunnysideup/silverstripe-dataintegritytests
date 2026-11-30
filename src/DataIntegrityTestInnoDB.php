@@ -13,13 +13,11 @@ class DataIntegrityTestInnoDB extends BuildTask
 {
     /**
      * standard SS variable
-     * @var string
      */
     protected string $title = 'Convert all tables to InnoDB.';
 
     /**
      * standard SS variable
-     * @var string
      */
     protected static string $description = 'Converts table to innoDB. CAREFUL: replaces all tables in Database to innoDB - not just the Silverstripe ones.';
 

@@ -21,13 +21,11 @@ class CheckForMysqlPaginationIssuesBuildTask extends BuildTask
 {
     /**
      * standard SS variable
-     * @var string
      */
     protected string $title = 'Goes through all tables and checks for bad pagination';
 
     /**
      * standard SS variable
-     * @var string
      */
     protected static string $description = 'Goes through all DataObjects to check if pagination can cause data-errors.';
 

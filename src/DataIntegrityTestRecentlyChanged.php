@@ -19,13 +19,11 @@ class DataIntegrityTestRecentlyChanged extends BuildTask
 {
     /**
      * standard SS variable
-     * @var string
      */
     protected string $title = 'Check what records have been changed in the last xxx minutes';
 
     /**
      * standard SS variable
-     * @var string
      */
     protected static string $description = 'Go through all tables in the database and see what records have been edited in the last xxx minutes. Set the time using --minutes (or a date/time string).';
 
@@ -88,10 +86,8 @@ class DataIntegrityTestRecentlyChanged extends BuildTask
                             $objects = $dataClass::get()->where($whereStatement)->limit(1000);
                             foreach ($objects as $object) {
                                 $output->writeForHtml('<h4>' . $object->getTitle() . '</h4><ul>');
-                                if ($fields !== []) {
-                                    foreach (array_keys($fields) as $field) {
-                                        $output->writeForHtml('<li><strong>' . $field . "</strong><pre>\t\t" . htmlentities((string) $object->{$field}) . '</pre></li>');
-                                    }
+                                foreach (array_keys($fields) as $field) {
+                                    $output->writeForHtml('<li><strong>' . $field . "</strong><pre>\t\t" . htmlentities((string) $object->{$field}) . '</pre></li>');
                                 }
 
                                 $output->writeForHtml('</ul>');

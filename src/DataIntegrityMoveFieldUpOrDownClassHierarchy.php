@@ -18,13 +18,11 @@ class DataIntegrityMoveFieldUpOrDownClassHierarchy extends BuildTask
 {
     /**
      * standard SS variable
-     * @var string
      */
     protected string $title = 'Move data field up or down class (table) hierarchy.';
 
     /**
      * standard SS variable
-     * @var string
      */
     protected static string $description = '
 		This is useful in case you change the hierarchy of classes

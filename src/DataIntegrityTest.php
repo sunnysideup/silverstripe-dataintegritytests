@@ -24,13 +24,11 @@ class DataIntegrityTest extends BuildTask
 {
     /**
      * standard SS variable
-     * @var string
      */
     protected string $title = 'Check Database Integrity';
 
     /**
      * standard SS variable
-     * @var string
      */
     protected static string $commandName = 'dataintegritytest';
 
@@ -38,7 +36,6 @@ class DataIntegrityTest extends BuildTask
 
     /**
      * standard SS variable
-     * @var string
      */
     protected static string $description = 'Go through all fields in the database and work out what fields are superfluous / obsolete.';
 
@@ -347,7 +344,7 @@ class DataIntegrityTest extends BuildTask
     {
         // @TODO (SS6 upgrade): In SS6 use --tablefield option instead; this method kept for back-compat.
         $tablefield = '';
-        $requestExploded = explode('/', (string) $tablefield);
+        $requestExploded = explode('/', $tablefield);
         $table = $requestExploded[0] ?? '';
         $field = $requestExploded[1] ?? '';
         if ($table === '' || $table === '0') {

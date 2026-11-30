@@ -40,19 +40,16 @@ class DataIntegrityTestUTF8 extends BuildTask
 {
     /**
      * standard SS variable
-     * @var string
      */
     protected string $title = 'Convert tables to UTF-8 and replace mojibake characters.';
 
     /**
      * standard SS variable
-     * @var string
      */
     protected static string $description = 'Converts every table to UTF-8 and replaces broken characters left over from a bad encoding migration. Use --dry-run first. CAREFUL: without --dry-run this rewrites all tables!';
 
     /**
      * the sake task name.
-     * @var string
      */
     protected static string $commandName = 'dataintegritytestutf8';
 
