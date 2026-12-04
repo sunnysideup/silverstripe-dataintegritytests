@@ -57,7 +57,7 @@ final class CleanOldChangeSetsTask extends BuildTask
 
     private function deleteOldRecords(int $days, PolyOutput $output): void
     {
-        $cutoffDate = new DateTimeImmutable()
+        $cutoffDate = (new DateTimeImmutable())
             ->sub(new DateInterval('P' . $days . 'D'))
             ->format('Y-m-d H:i:s');
 
