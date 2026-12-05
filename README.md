@@ -8,13 +8,11 @@
 [![Monthly Downloads](https://poser.pugx.org/sunnysideup/dataintegritytests/d/monthly)](https://packagist.org/packages/sunnysideup/dataintegritytests)
 
 
-## Documentation
+## TL;DR
 
+Here is how to run this module
 
-
- * [Developer Docs](docs/en/INDEX.md)
- * [User Guide](docs/en/userguide.md)
- * [API Docs](http://docs.ssmods.com/sunnysideup/dataintegritytests/classes.xhtml)
+`/dev/tasks/DataIntegrityTest/`
 
 
 ## Requirements
